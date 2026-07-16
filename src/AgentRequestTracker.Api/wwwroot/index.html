@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NCFB Agent Support Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div>
+        <h1>Agent Support Tracker</h1>
+        <p class="subtitle">Internal request tracking for NC Farm Bureau's Agent Salesforce platform, across all 100 county offices</p>
+      </div>
+      <button id="new-request-btn" class="btn btn-primary">New Request</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stat-row" id="stat-row" aria-label="Summary statistics">
+      <div class="stat-tile">
+        <span class="stat-label">Total Requests</span>
+        <span class="stat-value" id="stat-total">–</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Open</span>
+        <span class="stat-value" id="stat-open">–</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Urgent Priority</span>
+        <span class="stat-value" id="stat-urgent">–</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">Resolved / Closed</span>
+        <span class="stat-value" id="stat-resolved">–</span>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-label="Requests by category">
+      <h2>Requests by Category</h2>
+      <div id="category-chart" class="bar-chart" role="img" aria-label="Bar chart of requests by category"></div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filters">
+      <input type="search" id="filter-search" placeholder="Search subject, agent, or county…" aria-label="Search requests" />
+      <select id="filter-status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+      </select>
+      <select id="filter-category" aria-label="Filter by category">
+        <option value="">All categories</option>
+      </select>
+      <select id="filter-priority" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+      </select>
+    </section>
+
+    <section aria-label="Requests table">
+      <div class="table-wrap">
+        <table id="requests-table">
+          <thead>
+            <tr>
+              <th scope="col">Subject</th>
+              <th scope="col">Agent</th>
+              <th scope="col">County Office</th>
+              <th scope="col">Category</th>
+              <th scope="col">Priority</th>
+              <th scope="col">Status</th>
+              <th scope="col">Updated</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="requests-body">
+            <tr><td colspan="8" class="empty-state">Loading requests…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="request-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">New Request</h2>
+        <button id="modal-close" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="request-form">
+        <input type="hidden" id="form-id" />
+        <div class="form-grid">
+          <label>
+            Agent Name
+            <input type="text" id="form-agentName" required maxlength="120" />
+          </label>
+          <label>
+            County Office
+            <input type="text" id="form-countyOffice" required maxlength="120" placeholder="e.g. Wake County" />
+          </label>
+          <label class="span-2">
+            Subject
+            <input type="text" id="form-subject" required maxlength="200" />
+          </label>
+          <label class="span-2">
+            Description
+            <textarea id="form-description" required maxlength="4000" rows="4"></textarea>
+          </label>
+          <label>
+            Category
+            <select id="form-category"></select>
+          </label>
+          <label>
+            Priority
+            <select id="form-priority"></select>
+          </label>
+          <label id="form-status-wrap" class="hidden">
+            Status
+            <select id="form-status"></select>
+          </label>
+          <label id="form-assignedTo-wrap" class="hidden">
+            Assigned To
+            <input type="text" id="form-assignedTo" maxlength="120" />
+          </label>
+          <label id="form-resolutionNotes-wrap" class="hidden span-2">
+            Resolution Notes
+            <textarea id="form-resolutionNotes" maxlength="4000" rows="3"></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="form-delete" class="btn btn-danger hidden">Delete</button>
+          <span class="spacer"></span>
+          <button type="button" id="form-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
